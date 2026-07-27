@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebekut Pat-Pat Counter ♡</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff7fb;
+    font-family: Georgia, serif;
+    text-align: center;
+  }
+  .box {
+    padding: 28px;
+    border: 2px dashed #e7b7cf;
+    border-radius: 24px;
+    background: #fff;
+  }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  p { margin: 0 0 18px; }
+  #pat {
+    width: 280px;
+    max-width: 80vw;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .12s ease;
+  }
+  #pat:active { transform: scale(.96); }
+  #counter {
+    margin-top: 16px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+  .hint { font-size: 13px; opacity: .7; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>🧸 BEBEKUT PAT-PAT STATION 🧸</h1>
+    <p>pat akut's head ♡</p>
+    <img id="pat" src="petpet.gif" alt="Pat pat GIF">
+    <div id="counter">♡ headpats: 0 ♡</div>
+    <div class="hint">click the GIF to pat pat!</div>
+  </div>
+
+<script>
+// 1. Önceki kaydedilmiş pat-pat sayısını hafızadan yükle
+let savedCount = localStorage.getItem("bebekut_pat_count");
+let count = savedCount ? parseInt(savedCount) : 0;
+
+const gif = document.getElementById("pat");
+const counter = document.getElementById("counter");
+
+// Sayfa açıldığında son kalınan sayıyı ekrana yazdır
+counter.textContent = `♡ headpats: ${count} ♡`;
+
+gif.addEventListener("click", () => {
+  count++;
+  counter.textContent = `♡ headpats: ${count} ♡`;
+  
+  // 2. Her tıklamada yeni sayıyı tarayıcı hafızasına silinmeyecek şekilde kaydet
+  localStorage.setItem("bebekut_pat_count", count);
+});
+</script>
+</body>
+</html>
